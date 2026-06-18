@@ -1,0 +1,18 @@
+# Sample exam seating script — multiple halls
+hall Main 5 6
+hall Annex 3 4
+
+student Alice MATH
+student Bob PHY
+student Carol MATH
+student Dave CHEM
+student Eve PHY
+student Frank MATH
+student Grace BIO
+student Henry CHEM
+student Ivy MATH
+student Jack PHY
+
+seat
+show
+status

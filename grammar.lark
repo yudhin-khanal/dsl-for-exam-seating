@@ -1,0 +1,31 @@
+// Exam Seating DSL grammar
+
+?start: statement+
+
+?statement: hall_cmd
+          | student_cmd
+          | seat_cmd
+          | show_cmd
+          | status_cmd
+          | reset_cmd
+          | comment
+          | NEWLINE
+
+hall_cmd:    "hall" NAME INT INT
+student_cmd: "student" NAME EXAM
+seat_cmd:    "seat"
+show_cmd:    "show" NAME?
+status_cmd:  "status"
+reset_cmd:   "reset"
+comment:     COMMENT
+
+NAME: /[A-Za-z][A-Za-z0-9_]*/
+EXAM: /[A-Za-z][A-Za-z0-9_]*/
+INT:  /[0-9]+/
+
+COMMENT: /#[^\n]*/
+
+%import common.WS
+%import common.NEWLINE
+%ignore WS
+%ignore COMMENT
